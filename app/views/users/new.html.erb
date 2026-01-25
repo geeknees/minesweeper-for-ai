@@ -24,3 +24,16 @@
     <%= submit_tag "Create token" %>
   </div>
 <% end %>
+
+<section class="recent-games">
+  <h2>Recent games</h2>
+  <% if @recent_games.empty? %>
+    <p>No games yet.</p>
+  <% else %>
+    <ul class="game-list">
+      <% @recent_games.each do |game| %>
+        <li><%= link_to "Game #{game.public_id.first(8)}", game_path(game.public_id) %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

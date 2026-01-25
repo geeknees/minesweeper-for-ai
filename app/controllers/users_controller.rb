@@ -7,6 +7,7 @@ class UsersController < ApplicationController
   def new
     @display_name = User.generate_display_name
     @form_rendered_at = Time.current.to_i
+    @recent_games = Game.order(created_at: :desc).limit(10)
   end
 
   def create
