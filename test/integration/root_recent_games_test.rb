@@ -14,7 +14,7 @@ class RootRecentGamesTest < ActionDispatch::IntegrationTest
         created_at: idx.minutes.ago,
         updated_at: idx.minutes.ago
       )
-      GameState.create!(game: games.last, mines: [[0, 0]])
+      GameState.create!(game: games.last, mines: [ [ 0, 0 ] ])
     end
 
     get root_path

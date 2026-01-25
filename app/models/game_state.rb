@@ -35,7 +35,7 @@ class GameState < ApplicationRecord
 
     Array.new(Game::BOARD_SIZE) do |y|
       Array.new(Game::BOARD_SIZE) do |x|
-        cell_display([x, y], status: status, mines: mines_set, opened: opened, flagged: flagged)
+        cell_display([ x, y ], status: status, mines: mines_set, opened: opened, flagged: flagged)
       end
     end
   end
@@ -62,7 +62,7 @@ class GameState < ApplicationRecord
 
   def expand_open(start_coord, mines, opened, flagged)
     to_open = Set.new
-    queue = [start_coord]
+    queue = [ start_coord ]
 
     until queue.empty?
       coord = queue.shift
@@ -96,7 +96,7 @@ class GameState < ApplicationRecord
         ny = y + dy
         next unless nx.between?(0, Game::BOARD_SIZE - 1) && ny.between?(0, Game::BOARD_SIZE - 1)
 
-        coords << [nx, ny]
+        coords << [ nx, ny ]
       end
     end
     coords
@@ -108,14 +108,14 @@ class GameState < ApplicationRecord
 
   def self.all_coords
     (0...Game::BOARD_SIZE).flat_map do |y|
-      (0...Game::BOARD_SIZE).map { |x| [x, y] }
+      (0...Game::BOARD_SIZE).map { |x| [ x, y ] }
     end
   end
 
   private
 
   def normalized_cells(cells)
-    Array(cells).map { |pair| [pair[0].to_i, pair[1].to_i] }
+    Array(cells).map { |pair| [ pair[0].to_i, pair[1].to_i ] }
   end
 
   def reveal_mine?(coord, status, mines)
@@ -133,6 +133,6 @@ class GameState < ApplicationRecord
   def normalized_triggered_mine
     return nil if triggered_mine.nil?
 
-    [triggered_mine[0].to_i, triggered_mine[1].to_i]
+    [ triggered_mine[0].to_i, triggered_mine[1].to_i ]
   end
 end

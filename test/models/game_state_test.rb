@@ -8,10 +8,10 @@ class GameStateTest < ActiveSupport::TestCase
     game = Game.create!(user: user, status: "lost", public_id: "public-1")
     state = GameState.create!(
       game: game,
-      mines: [[0, 0], [1, 1]],
-      opened_cells: [[0, 1]],
-      flagged_cells: [[2, 2]],
-      triggered_mine: [0, 0]
+      mines: [ [ 0, 0 ], [ 1, 1 ] ],
+      opened_cells: [ [ 0, 1 ] ],
+      flagged_cells: [ [ 2, 2 ] ],
+      triggered_mine: [ 0, 0 ]
     )
 
     lost_board = state.render_board(status: "lost")

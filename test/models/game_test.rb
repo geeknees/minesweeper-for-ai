@@ -8,7 +8,7 @@ class GameTest < ActiveSupport::TestCase
     game = Game.create!(user: user, status: "playing", public_id: "public-2")
     GameState.create!(
       game: game,
-      mines: [[0, 0]],
+      mines: [ [ 0, 0 ] ],
       opened_cells: [],
       flagged_cells: []
     )
@@ -16,7 +16,7 @@ class GameTest < ActiveSupport::TestCase
     game.open_cell!(0, 0)
 
     assert_equal "lost", game.status
-    assert_equal [0, 0], game.game_state.triggered_mine
+    assert_equal [ 0, 0 ], game.game_state.triggered_mine
   end
 
   test "flagging more than the limit raises an error" do
@@ -24,9 +24,9 @@ class GameTest < ActiveSupport::TestCase
     game = Game.create!(user: user, status: "playing", public_id: "public-3")
     GameState.create!(
       game: game,
-      mines: [[0, 0]],
+      mines: [ [ 0, 0 ] ],
       opened_cells: [],
-      flagged_cells: (0..8).map { |i| [i, 0] } + [[0, 1]]
+      flagged_cells: (0..8).map { |i| [ i, 0 ] } + [ [ 0, 1 ] ]
     )
 
     assert_raises(Game::InvalidMove) do

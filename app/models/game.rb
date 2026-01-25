@@ -77,7 +77,7 @@ class Game < ApplicationRecord
       check_for_win!(opened, game_state.mine_set, flagged)
       touch
       log_action!("flag", coord)
-      { changed_cells: [coord] }
+      { changed_cells: [ coord ] }
     end
   end
 
@@ -192,7 +192,7 @@ class Game < ApplicationRecord
   end
 
   def normalize_coord(x, y)
-    [x.to_i, y.to_i]
+    [ x.to_i, y.to_i ]
   end
 
   def validate_coord!(coord)

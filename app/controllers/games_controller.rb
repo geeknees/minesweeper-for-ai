@@ -55,7 +55,7 @@ class GamesController < ApplicationController
     return if @game.user == current_user
 
     render json: { error: "unauthorized" }, status: :unauthorized
-    return
+    nil
   end
 
   def broadcast_updates(changed_cells)
