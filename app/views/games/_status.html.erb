@@ -1,0 +1,10 @@
+<%# ABOUTME: Shows status and last update time for a game. %>
+<%# ABOUTME: Uses local time formatting via Stimulus controller. %>
+<p>
+  Status: <strong><%= game.status %></strong>
+</p>
+<time
+  data-controller="local-time"
+  data-local-time-datetime-value="<%= game.updated_at.iso8601 %>">
+  <%= game.updated_at.iso8601 %>
+</time>

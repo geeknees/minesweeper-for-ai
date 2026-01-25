@@ -1,0 +1,18 @@
+<%# ABOUTME: Lists recent game actions for spectator context. %>
+<%# ABOUTME: Formats timestamps in the viewer's local time. %>
+<h2>Recent actions</h2>
+<ul class="log-list">
+  <% game.logs_for_display.each do |log| %>
+    <li>
+      <time
+        data-controller="local-time"
+        data-local-time-datetime-value="<%= log.created_at.iso8601 %>">
+        <%= log.created_at.iso8601 %>
+      </time>
+      <span class="log-action"><%= log.action %></span>
+      <% if log.x.present? && log.y.present? %>
+        <span class="log-coord">(<%= log.x %>, <%= log.y %>)</span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

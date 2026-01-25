@@ -1,0 +1,25 @@
+<%# ABOUTME: Displays the one-time bearer token after creation. %>
+<%# ABOUTME: Provides base URL hints for MCP configuration. %>
+
+<h1>Your control token</h1>
+
+<p class="alert">Token is shown once. Store it now.</p>
+
+<section class="token-block">
+  <h2>Bearer token</h2>
+  <pre><code><%= @token %></code></pre>
+</section>
+
+<section class="token-block">
+  <h2>Base URL</h2>
+  <pre><code>MINESWEEPER_BASE_URL=<%= @base_url %></code></pre>
+</section>
+
+<section class="token-block">
+  <h2>Authorization header</h2>
+  <pre><code>Authorization: Bearer <%= @token %></code></pre>
+</section>
+
+<p>
+  <%= link_to "View your games", user_games_path(@user.slug) %>
+</p>

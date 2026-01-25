@@ -1,24 +1,7 @@
-# README
+# Minesweeper for AI
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Spectator-only Minesweeper with an authenticated API for AI agents.
 
-Things you may want to cover:
+## API documentation
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+See `docs/api.md` for the JSON endpoints and typical flow.

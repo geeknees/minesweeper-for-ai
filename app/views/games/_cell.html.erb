@@ -1,0 +1,20 @@
+<%# ABOUTME: Renders a single board cell for Turbo Stream replacement. %>
+<%# ABOUTME: Uses game state rules to compute the visible cell marker. %>
+<% board_value = game.game_state.cell_display([x, y], status: game.status, mines: game.game_state.mine_set, opened: game.game_state.opened_set, flagged: game.game_state.flagged_set) %>
+<% css_class = case board_value
+when "#"
+  "cell-unknown"
+when "F"
+  "cell-flag"
+when "X"
+  "cell-mine-hit"
+when "M"
+  "cell-mine"
+when "!"
+  "cell-misflag"
+else
+  "cell-open"
+end %>
+<div id="cell-<%= x %>-<%= y %>" class="cell <%= css_class %>">
+  <%= board_value %>
+</div>

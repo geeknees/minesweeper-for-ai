@@ -1,0 +1,26 @@
+<%# ABOUTME: Presents the token creation form for new users. %>
+<%# ABOUTME: Includes lightweight bot checks via honeypot and time trap. %>
+
+<h1>Issue a control token</h1>
+
+<% if flash[:alert].present? %>
+  <p class="alert"><%= flash[:alert] %></p>
+<% end %>
+
+<%= form_with url: "/users", method: :post do %>
+  <div class="field">
+    <%= label_tag :name, "User name" %>
+    <%= text_field_tag :name, @display_name, readonly: true %>
+  </div>
+
+  <div class="field honeypot">
+    <%= label_tag :nickname, "Nickname" %>
+    <%= text_field_tag :nickname %>
+  </div>
+
+  <%= hidden_field_tag :form_rendered_at, @form_rendered_at %>
+
+  <div class="actions">
+    <%= submit_tag "Create token" %>
+  </div>
+<% end %>

@@ -1,0 +1,22 @@
+<%# ABOUTME: Lists a user's games for public viewing. %>
+<%# ABOUTME: Shows status and local-time timestamps per game. %>
+
+<h1><%= @user.name %> games</h1>
+
+<% if @games.empty? %>
+  <p>No games yet.</p>
+<% else %>
+  <ul class="game-list">
+    <% @games.each do |game| %>
+      <li>
+        <%= link_to "Game #{game.public_id.first(8)}", game_path(game.public_id) %>
+        <span class="status">Status: <%= game.status %></span>
+        <time
+          data-controller="local-time"
+          data-local-time-datetime-value="<%= game.updated_at.iso8601 %>">
+          <%= game.updated_at.iso8601 %>
+        </time>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

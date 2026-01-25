@@ -1,0 +1,26 @@
+<%# ABOUTME: Renders the spectator board with Turbo Streams updates. %>
+<%# ABOUTME: Shows status, timestamps, and action logs for the game. %>
+
+<%= turbo_stream_from "game_#{@game.public_id}" %>
+
+<h1>Game <%= @game.public_id.first(8) %></h1>
+
+<section id="game-status">
+  <%= render "status", game: @game %>
+</section>
+
+<p>
+  Owner: <%= link_to @game.user.name, user_games_path(@game.user.slug) %>
+</p>
+
+<div class="board" role="grid" aria-label="Minesweeper board">
+  <% (0...Game::BOARD_SIZE).each do |y| %>
+    <% (0...Game::BOARD_SIZE).each do |x| %>
+      <%= render "cell", game: @game, x: x, y: y %>
+    <% end %>
+  <% end %>
+</div>
+
+<section id="game-logs">
+  <%= render "logs", game: @game %>
+</section>

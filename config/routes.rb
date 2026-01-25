@@ -1,3 +1,5 @@
+# ABOUTME: Defines HTTP routes for the Minesweeper API and UI.
+# ABOUTME: Exposes public spectator pages and authenticated actions.
 Rails.application.routes.draw do
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -10,5 +12,16 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "users#new"
+
+  post "/users", to: "users#create"
+  get "/users/:slug/games", to: "users#games", as: :user_games
+  post "/users/:slug/start", to: "users#start"
+
+  get "/games/:public_id", to: "games#show", as: :game
+  get "/games/:public_id/state", to: "games#state"
+  post "/games/:public_id/open", to: "games#open"
+  post "/games/:public_id/flag", to: "games#flag"
+  post "/games/:public_id/chord", to: "games#chord"
+  post "/games/:public_id/end", to: "games#end"
 end
