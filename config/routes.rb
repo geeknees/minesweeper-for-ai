@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   root "users#new"
 
   post "/users", to: "users#create"
+  get "/users/:slug/token", to: "users#token", as: :user_token
   get "/users/:slug/games", to: "users#games", as: :user_games
   post "/users/:slug/start", to: "users#start"
 

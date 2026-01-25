@@ -3,22 +3,28 @@
 
 <h1>Your control token</h1>
 
-<p class="alert">Token is shown once. Store it now.</p>
+<% if @token_missing %>
+  <p class="alert">Token was already shown. It cannot be re-issued.</p>
+<% else %>
+  <p class="alert">Token is shown once. Store it now.</p>
+<% end %>
 
-<section class="token-block">
-  <h2>Bearer token</h2>
-  <pre><code><%= @token %></code></pre>
-</section>
+<% unless @token_missing %>
+  <section class="token-block">
+    <h2>Bearer token</h2>
+    <pre><code><%= @token %></code></pre>
+  </section>
 
-<section class="token-block">
-  <h2>Base URL</h2>
-  <pre><code>MINESWEEPER_BASE_URL=<%= @base_url %></code></pre>
-</section>
+  <section class="token-block">
+    <h2>Base URL</h2>
+    <pre><code>MINESWEEPER_BASE_URL=<%= @base_url %></code></pre>
+  </section>
 
-<section class="token-block">
-  <h2>Authorization header</h2>
-  <pre><code>Authorization: Bearer <%= @token %></code></pre>
-</section>
+  <section class="token-block">
+    <h2>Authorization header</h2>
+    <pre><code>Authorization: Bearer <%= @token %></code></pre>
+  </section>
+<% end %>
 
 <p>
   <%= link_to "View your games", user_games_path(@user.slug) %>

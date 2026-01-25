@@ -21,13 +21,21 @@ class UsersController < ApplicationController
 
     @user = User.new(name: @display_name)
     if @user.save
-      @token = UserToken.issue_for(@user)
-      @base_url = request.base_url
-      render :created
+      flash[:token] = UserToken.issue_for(@user)
+      flash[:base_url] = request.base_url
+      redirect_to user_token_path(@user.slug)
     else
       flash.now[:alert] = @user.errors.full_messages.to_sentence
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def token
+    @user = User.find_by!(slug: params[:slug])
+    @token = flash[:token]
+    @base_url = flash[:base_url] || request.base_url
+    @token_missing = @token.blank?
+    render :created
   end
 
   def games

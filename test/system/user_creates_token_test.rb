@@ -12,7 +12,7 @@ class UserCreatesTokenTest < ApplicationSystemTestCase
     travel 4.seconds do
       click_button "Create token"
 
-      assert_text "Bearer"
+      assert_text "Bearer token"
       assert_text "MINESWEEPER_BASE_URL"
     end
   end
